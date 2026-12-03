@@ -1,161 +1,171 @@
 <!doctype html>
-<html lang="pt-BR"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123b2a"><link rel="manifest" href="manifest.webmanifest">
-<title>Meu HB20 - Manutenção</title>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087a43">
+<meta name="description" content="Controle simples das manutenções do seu Hyundai HB20.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>Meu HB20 – Manutenção</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eef3ef;color:#17231c;font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:linear-gradient(135deg,#064b27,#087c37);color:#fff;padding:24px 18px;border-radius:0 0 24px 24px;box-shadow:0 5px 18px #123b2a30}
-h1{font-size:25px;margin:4px 0}main{max-width:720px;margin:auto;padding:15px}
-.card,.item{background:#fff;border:1px solid #dce8df;border-radius:20px;padding:17px;margin:13px 0;box-shadow:0 5px 16px #153c2410}
-.muted{color:#66746b;font-size:14px}.label{font-size:12px;font-weight:800;color:#607067;letter-spacing:.05em}
-.row{display:flex;gap:9px;align-items:center}.row input{flex:1}
-input,textarea{width:100%;padding:13px;border:1px solid #cbd9cf;border-radius:11px;font:inherit}
-button,.filelabel{padding:13px 16px;border:0;border-radius:12px;background:#087c37;color:#fff;font-weight:750;font-size:15px}
-.soft{background:#e5f3e9;color:#07572b}.red{background:#fff0ef;color:#b42318}
-.top{display:flex;justify-content:space-between;gap:9px;align-items:center}
-.item{padding:0;overflow:hidden;border:2px solid #0c8b3c;box-shadow:0 7px 20px #087c3720}
-.itemhead{background:linear-gradient(110deg,#00652d,#078a3d);color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.itemhead .nm{font-size:22px;font-weight:850;line-height:1.15}
-.status{font-size:14px;padding:8px 13px;border-radius:30px;background:#e0f7e7;color:#08743a;font-weight:850;white-space:nowrap}
-.status.warn{background:#fff0bd;color:#805000}.status.late{background:#ffe0df;color:#a51f18}
-.itembody{padding:15px}.inforow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
-.infobox{background:#edf7ef;border-radius:12px;padding:11px}
-.infobox.nextkm{background:#fff36b}
-.infobox.nextdate{background:#e4f1ff}
-.infobox .cap{display:block;font-size:11px;font-weight:800;color:#53665a;margin-bottom:4px}
-.infobox strong{font-size:17px;line-height:1.25;display:block;overflow-wrap:anywhere}
-.nextlabel{font-weight:800;font-size:13px;margin:8px 0 5px;color:#245538}
-.actions{display:flex;gap:9px;margin-top:13px}.actions button{flex:1;font-size:16px;padding:14px}
-.actions .edit{background:#006d2e;color:white}.actions .del{background:#ffebeb;color:#a51f18;border:1px solid #f5b6b6}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{margin:10px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
-dialog{border:0;border-radius:18px;width:min(94vw,520px);padding:0}dialog::backdrop{background:#0007}
-.modal{padding:18px;max-height:90vh;overflow:auto}.empty{text-align:center;padding:25px;color:#68756d}
-footer{text-align:center;color:#68756d;font-size:12px;padding:15px}
-@media(max-width:390px){.itemhead .nm{font-size:19px}.infobox strong{font-size:15px}.status{font-size:12px;padding:7px 9px}}
-
-.dashboard{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}
-.metric{border-radius:16px;padding:14px;min-height:105px;border:1px solid transparent}
-.metric .label{font-size:11px;font-weight:850;letter-spacing:.04em}
-.metric .number{font-size:25px;font-weight:900;line-height:1.15;margin:6px 0 2px}
-.metric .sub{font-size:12px;font-weight:600}
-.metric.ok{background:#e2f4e7;color:#08783b;border-color:#b8e4c5}
-.metric.soon{background:#fff2cc;color:#875800;border-color:#f0d77d}
-.metric.late{background:#ffe6e4;color:#b42318;border-color:#f2c0bc}
-.metric.km{background:#e3f0ff;color:#185aa5;border-color:#bfd8fa}
-.nextfocus{background:#123b2a;color:#fff;border-radius:16px;padding:15px;margin:12px 0}
-.nextfocus .muted{color:#d6e5da}
-@media(max-width:360px){.metric{padding:11px}.metric .number{font-size:22px}}
-
-</style></head><body>
-<header><div style="font-size:12px;opacity:.8">CONTROLE DE MANUTENÇÃO</div><h1>Meu HB20 1.0 Flex</h1><div>2019</div></header>
+:root{--green:#087a43;--green2:#0b9855;--yellow:#ffd84d;--blue:#1976d2;--red:#c62828;--bg:#f2f5f3;--ink:#1d2923;--muted:#68766e;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#056334,#0b9855);color:#fff;padding:22px 18px 25px;border-radius:0 0 22px 22px}
+.headrow{display:flex;align-items:center;gap:13px}.caricon{font-size:34px}h1{font-size:23px;margin:0;font-weight:800}header p{margin:5px 0 0;color:#e2f4e9;font-size:13px}
+main{max-width:760px;margin:auto;padding:16px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-7px}
+.stat{background:#fff;border-radius:14px;padding:13px;box-shadow:0 3px 12px #102b1b0c;min-height:82px}
+.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:24px;margin-top:3px}.stat.next strong{font-size:14px;color:var(--blue);line-height:1.35}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0}
+button{border:0;border-radius:12px;padding:12px 15px;font-weight:750;font-size:14px;cursor:pointer}
+.primary{background:var(--green);color:#fff;flex:1}.secondary{background:#e5eee8;color:#145b37}.danger{background:#ffebee;color:#a51e27}
+.item{background:#fff;border-radius:17px;margin:12px 0;padding:15px;box-shadow:0 3px 12px #102b1b0c}
+.itemtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.item h2{font-size:18px;margin:0 0 7px}.pill{font-size:11px;font-weight:800;padding:6px 9px;border-radius:30px;white-space:nowrap;background:#e5f4eb;color:#087a43}
+.pill.soon{background:#fff5d6;color:#946400}.pill.late{background:#ffebee;color:#b71c1c}
+.details{font-size:13px;color:#4c5b52;line-height:1.65;margin:8px 0}.targets{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.target{border-radius:12px;padding:11px}.target.km{background:#fff2bd}.target.date{background:#e5f1ff}.target small{display:block;font-size:11px;color:#5e6256}.target b{display:block;font-size:15px;margin-top:3px}.target.date b{color:#155ca8}
+.itembuttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.itembuttons button{flex:1;padding:10px 8px;font-size:12px}
+.history{border-top:1px solid #edf0ed;margin-top:12px;padding-top:10px}.history summary{font-size:13px;color:#246342;font-weight:750;cursor:pointer}.historyentry{font-size:12px;padding:8px 0;border-bottom:1px solid #f0f2f0;color:#536057}
+.empty{text-align:center;background:#fff;padding:28px 18px;border-radius:16px;color:var(--muted);margin-top:14px}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:5;overflow:auto;padding:15px}.overlay.show{display:block}
+.modal{max-width:540px;margin:20px auto;background:#fff;border-radius:18px;padding:18px}.modal h2{margin:0 0 14px;font-size:20px}
+label{display:block;font-size:13px;font-weight:700;margin:11px 0 5px}input,textarea{width:100%;border:1px solid #d5ded8;border-radius:10px;padding:12px;font:inherit;font-size:15px;background:#fff}textarea{min-height:70px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formbuttons{display:flex;gap:9px;margin-top:17px}.formbuttons button{flex:1}
+.note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:8px}
+footer{text-align:center;color:#819087;font-size:11px;padding:20px}
+@media(max-width:430px){.targets{grid-template-columns:1fr 1fr}.itemtop{display:block}.pill{display:inline-block;margin-top:4px}}
+</style>
+</head>
+<body>
+<header><div class="headrow"><div class="caricon">🚗</div><div><h1>Meu HB20 – Manutenção</h1><p>Hyundai HB20 1.0 Flex • 2019</p></div></div></header>
 <main>
-<section class="card"><div class="label">QUILOMETRAGEM ATUAL</div><div class="row" style="margin-top:8px"><input id="currentKm" type="number" min="0" placeholder="Ex.: 65000"><button id="saveKm">Salvar</button></div><p class="muted">Atualize a quilometragem para acompanhar as próximas revisões.</p></section>
-
-<section aria-label="Resumo das manutenções">
- <div class="top"><h2 style="font-size:18px">Painel de manutenção</h2><span class="muted">Resumo automático</span></div>
- <div class="dashboard">
-  <div class="metric ok"><div class="label">✓ EM DIA</div><div class="number" id="countOk">0</div><div class="sub">Manutenções</div></div>
-  <div class="metric soon"><div class="label">◷ PRÓXIMAS</div><div class="number" id="countSoon">0</div><div class="sub">Precisam de atenção</div></div>
-  <div class="metric late"><div class="label">! ATRASADAS</div><div class="number" id="countLate">0</div><div class="sub">Revisar agora</div></div>
-  <div class="metric km"><div class="label">↗ PRÓXIMA EM KM</div><div class="number" id="nextKmValue">—</div><div class="sub" id="nextKmName">Sem previsão cadastrada</div></div>
- </div>
- <div class="nextfocus" id="nextFocus" hidden><b id="nextFocusTitle">Próxima manutenção</b><div class="muted" id="nextFocusText" style="margin-top:5px"></div></div>
+<section class="stats">
+ <div class="stat"><small>Em dia / programadas</small><strong id="countOk">0</strong></div>
+ <div class="stat"><small>Próximas (até 30 dias)</small><strong id="countSoon">0</strong></div>
+ <div class="stat"><small>Atrasadas</small><strong id="countLate">0</strong></div>
+ <div class="stat next"><small>Próxima programação</small><strong id="nextProgram">Nenhuma</strong></div>
 </section>
-<div class="top"><h2 style="font-size:18px">Minhas manutenções</h2><button id="add">＋ Adicionar</button></div>
-
-<div id="list"></div>
-<section class="card"><b>Backup dos dados</b><p class="muted">Exporte uma cópia regularmente para guardar seu histórico.</p><div class="actions"><button class="soft" id="backup">Exportar backup</button><label class="filelabel soft">Importar backup<input id="restore" type="file" accept="application/json" hidden></label></div></section>
-<footer>Os dados ficam salvos neste aparelho/navegador. Faça backups regularmente.</footer>
+<div class="actions">
+ <button class="primary" onclick="openAdd()">＋ Adicionar item</button>
+ <button class="secondary" onclick="exportBackup()">Exportar backup</button>
+ <button class="secondary" onclick="document.getElementById('importFile').click()">Importar</button>
+ <input id="importFile" type="file" accept="application/json" hidden onchange="importBackup(event)">
+</div>
+<div id="items"></div>
 </main>
-<dialog id="dlg"><form id="form" class="modal">
-<h2 id="formTitle">Adicionar manutenção</h2><input id="editId" type="hidden">
-<div class="field"><label>Item / serviço</label><input id="name" required placeholder="Ex.: Troca de óleo"></div>
-<div class="grid"><div class="field"><label>Data da última revisão</label><input id="date" type="date" required></div><div class="field"><label>KM na revisão</label><input id="lastKm" type="number" min="0" required placeholder="Ex.: 60000"></div></div>
-<div class="grid"><div class="field"><label>Intervalo para próxima (km)</label><input id="intervalKm" type="number" min="0" placeholder="Ex.: 10000"></div><div class="field"><label>Data da próxima revisão</label><input id="nextDate" type="date"></div></div>
-<div class="field"><label>Observações (opcional)</label><textarea id="notes" rows="2" placeholder="Peça utilizada, oficina, detalhes..."></textarea></div>
-<p class="muted" id="preview">A próxima quilometragem será calculada pelo intervalo informado.</p>
-<div class="actions"><button type="submit">Salvar</button><button type="button" class="soft" id="cancel">Cancelar</button></div>
-</form></dialog>
+<footer>Seus registros ficam salvos neste aparelho. Faça backups regularmente.</footer>
+
+<div class="overlay" id="formOverlay">
+ <div class="modal">
+  <h2 id="formTitle">Adicionar manutenção</h2>
+  <form id="maintenanceForm">
+   <label for="name">Nome do item / serviço</label><input id="name" required maxlength="70" placeholder="Ex.: Troca de óleo do motor">
+   <div class="formgrid">
+    <div><label for="date">Data do serviço</label><input id="date" type="date" required></div>
+    <div><label for="lastKm">KM no painel</label><input id="lastKm" type="number" min="0" step="1" required placeholder="Ex.: 65000"></div>
+   </div>
+   <div class="formgrid">
+    <div><label for="intervalKm">Intervalo em KM</label><input id="intervalKm" type="number" min="0" step="1" placeholder="Ex.: 7000"></div>
+    <div><label for="intervalMonths">Intervalo em meses</label><input id="intervalMonths" type="number" min="0" step="1" placeholder="Ex.: 6"></div>
+   </div>
+   <label for="amount">Valor pago (R$) – opcional</label><input id="amount" type="number" min="0" step="0.01" placeholder="Ex.: 250,00">
+   <label for="notes">Observações – opcional</label><textarea id="notes" placeholder="Marca da peça, oficina, detalhes..."></textarea>
+   <p class="note">O próximo KM será calculado somando o intervalo ao KM informado. A próxima data será calculada quando você preencher o intervalo em meses. Não é necessário atualizar o KM do carro depois.</p>
+   <div class="formbuttons"><button type="button" class="secondary" onclick="closeForm()">Cancelar</button><button type="submit" class="primary">Salvar registro</button></div>
+  </form>
+ </div>
+</div>
 <script>
-const $=id=>document.getElementById(id), KEY='hb20_manutencao_2019';
-let data=JSON.parse(localStorage.getItem(KEY)||'{"currentKm":"","items":[]}');
-const fmt=n=>Number(n).toLocaleString('pt-BR');
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function state(x){
- let due=x.intervalKm>0?Number(x.lastKm)+Number(x.intervalKm):0, km=Number(data.currentKm||0), today=new Date().toISOString().slice(0,10);
- if((due&&km>=due)||(x.nextDate&&today>x.nextDate))return ['Atrasada','late'];
- if((due&&km>=due-1000)||(x.nextDate&&(new Date(x.nextDate)-new Date())/86400000<=30))return ['Próxima','warn'];
- return ['Em dia',''];
+const STORAGE_KEY='hb20_manutencao_2019';
+let items=[];
+let activeId=null;
+
+function loadData(){
+ try{
+  const raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{"items":[]}');
+  items=(raw.items||[]).map(it=>{
+   if(Array.isArray(it.history)) return {...it,history:it.history};
+   // Migra registros da versão anterior sem apagar os dados existentes.
+   const rec={date:it.date||'',lastKm:Number(it.lastKm)||0,intervalKm:Number(it.intervalKm)||0,intervalMonths:0,amount:0,notes:it.notes||''};
+   return {id:it.id||makeId(),name:it.name||'Manutenção',history:[rec]};
+  });
+  saveData();
+ }catch(e){items=[]}
 }
-function updateDashboard(){
- const totals={ok:0,soon:0,late:0};
- const hasCurrent=data.currentKm!=='' && data.currentKm!==null && data.currentKm!==undefined;
- const current=Number(data.currentKm||0);
- let upcoming=[];
- data.items.forEach(x=>{
-  const [label]=state(x);
-  if(label==='Atrasada')totals.late++;
-  else if(label==='Próxima')totals.soon++;
-  else totals.ok++;
-  if(Number(x.intervalKm)>0){
-   const due=Number(x.lastKm)+Number(x.intervalKm);
-   upcoming.push({name:x.name,due,remaining:due-current,date:x.nextDate||''});
-  }
- });
- $('countOk').textContent=totals.ok;
- $('countSoon').textContent=totals.soon;
- $('countLate').textContent=totals.late;
- const future=upcoming.filter(x=>x.remaining>=0).sort((a,b)=>a.remaining-b.remaining)[0];
- const overdue=upcoming.filter(x=>x.remaining<0).sort((a,b)=>a.remaining-b.remaining)[0];
- const target=future||overdue;
- if(!hasCurrent){
-  $('nextKmValue').textContent='—';$('nextKmName').textContent='Informe a KM atual';
-  $('nextFocus').hidden=true;
- }else if(target){
-  $('nextKmValue').textContent=target.remaining<0?fmt(Math.abs(target.remaining))+' km':' '+fmt(target.remaining)+' km';
-  $('nextKmName').textContent=(target.remaining<0?'Passou de ':'Faltam para ')+target.name;
-  $('nextFocus').hidden=false;
-  $('nextFocusTitle').textContent=target.remaining<0?'Atenção: manutenção passou da KM prevista':'Próxima manutenção por quilometragem';
-  $('nextFocusText').textContent=target.name+' · prevista para '+fmt(target.due)+' km'+(target.remaining<0?' · ultrapassou '+fmt(Math.abs(target.remaining))+' km':' · faltam '+fmt(target.remaining)+' km');
- }else{
-  $('nextKmValue').textContent='—';$('nextKmName').textContent='Cadastre intervalo em km';
-  $('nextFocus').hidden=true;
- }
+function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify({items}));}
+function makeId(){return 'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function latest(it){return it.history[it.history.length-1]||{}}
+function addMonths(date,months){
+ if(!date||!months)return '';
+ const d=new Date(date+'T12:00:00');const day=d.getDate();d.setMonth(d.getMonth()+Number(months));
+ if(d.getDate()<day)d.setDate(0);
+ return d.toISOString().slice(0,10);
+}
+function fmtDate(s){if(!s)return 'Não definida';return new Date(s+'T12:00:00').toLocaleDateString('pt-BR')}
+function money(v){return Number(v)>0?Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'Não informado'}
+function status(it){
+ const r=latest(it), due=addMonths(r.date,r.intervalMonths);
+ if(!due)return {label:'Programada',cls:''};
+ const today=new Date();today.setHours(0,0,0,0);const d=new Date(due+'T00:00:00');const diff=Math.ceil((d-today)/86400000);
+ if(diff<0)return {label:'Atrasada',cls:'late'};
+ if(diff<=30)return {label:'Próxima',cls:'soon'};
+ return {label:'Em dia',cls:''};
 }
 function render(){
- $('currentKm').value=data.currentKm??'';updateDashboard();let root=$('list');root.innerHTML='';
- if(!data.items.length){root.innerHTML='<div class="card empty">Nenhuma manutenção cadastrada.<br>Toque em <b>＋ Adicionar</b> para começar.</div>';return}
- data.items.forEach(x=>{
-  let [s,c]=state(x),el=document.createElement('section');el.className='item';
-  const nextKm=x.intervalKm?fmt(Number(x.lastKm)+Number(x.intervalKm))+' km':'Não informado';
-  const lastDate=x.date?new Date(x.date+'T12:00:00').toLocaleDateString('pt-BR'):'—';
-  const nextDate=x.nextDate?new Date(x.nextDate+'T12:00:00').toLocaleDateString('pt-BR'):'Não informada';
-  el.innerHTML='<div class="itemhead"><b class="nm"></b><span class="status"></span></div><div class="itembody"><div class="inforow"><div class="infobox"><span class="cap">ÚLTIMA REVISÃO</span><strong class="lastdate"></strong></div><div class="infobox"><span class="cap">KM NA REVISÃO</span><strong class="lastkm"></strong></div></div><div class="nextlabel">PRÓXIMA MANUTENÇÃO</div><div class="inforow"><div class="infobox nextdate"><span class="cap">DATA PREVISTA</span><strong class="futuredate"></strong></div><div class="infobox nextkm"><span class="cap">QUILOMETRAGEM PREVISTA</span><strong class="futurekm"></strong></div></div><div class="muted notes"></div><div class="actions"><button class="edit">✎ Editar</button><button class="del">Excluir</button></div></div>';
-  el.querySelector('.nm').textContent=x.name;
-  el.querySelector('.lastdate').textContent=lastDate;
-  el.querySelector('.lastkm').textContent=fmt(x.lastKm)+' km';
-  el.querySelector('.futuredate').textContent=nextDate;
-  el.querySelector('.futurekm').textContent=nextKm;
-  el.querySelector('.notes').textContent=x.notes?'Observações: '+x.notes:'';
-  el.querySelector('.status').textContent=s;el.querySelector('.status').className='status '+c;
-  el.querySelector('.edit').onclick=()=>open(x);
-  el.querySelector('.del').onclick=()=>{if(confirm('Excluir '+x.name+'?')){data.items=data.items.filter(y=>y.id!==x.id);save()}};
-  root.appendChild(el)
- })
+ const host=document.getElementById('items');host.innerHTML='';
+ let ok=0,soon=0,late=0,scheduled=[];
+ items.forEach(it=>{
+  const r=latest(it), st=status(it), nextKm=Number(r.lastKm||0)+Number(r.intervalKm||0), due=addMonths(r.date,r.intervalMonths);
+  if(st.cls==='late')late++;else if(st.cls==='soon')soon++;else ok++;
+  if(due)scheduled.push({name:it.name,date:due,sort:new Date(due+'T00:00:00').getTime(),km:nextKm});
+  else if(nextKm>0)scheduled.push({name:it.name,date:'',sort:Infinity,km:nextKm});
+  const card=document.createElement('article');card.className='item';
+  const history=it.history.slice(0,-1).reverse();
+  card.innerHTML=`<div class="itemtop"><div><h2>${esc(it.name)}</h2><div class="details">Último serviço: <b>${fmtDate(r.date)}</b><br>KM registrado: <b>${Number(r.lastKm||0).toLocaleString('pt-BR')} km</b><br>Valor pago: <b>${money(r.amount)}</b></div></div><span class="pill ${st.cls}">${st.label}</span></div>
+   <div class="targets"><div class="target km"><small>Próximo KM (alvo)</small><b>${r.intervalKm>0?nextKm.toLocaleString('pt-BR')+' km':'Não definido'}</b></div><div class="target date"><small>Próxima data</small><b>${due?fmtDate(due):'Não definida'}</b></div></div>
+   ${r.notes?`<div class="details">Observações: ${esc(r.notes)}</div>`:''}
+   <div class="itembuttons"><button class="primary" onclick="newService('${it.id}')">＋ Registrar nova revisão</button><button class="secondary" onclick="renameItem('${it.id}')">Editar nome</button><button class="danger" onclick="deleteItem('${it.id}')">Excluir</button></div>
+   ${history.length?`<details class="history"><summary>Ver histórico (${it.history.length} registros)</summary>${history.map(h=>`<div class="historyentry">${fmtDate(h.date)} • ${Number(h.lastKm||0).toLocaleString('pt-BR')} km • ${money(h.amount)}${h.notes?' • '+esc(h.notes):''}</div>`).join('')}</details>`:''}`;
+  host.appendChild(card);
+ });
+ document.getElementById('countOk').textContent=ok;
+ document.getElementById('countSoon').textContent=soon;
+ document.getElementById('countLate').textContent=late;
+ scheduled.sort((a,b)=>a.sort-b.sort);
+ const n=scheduled[0];
+ document.getElementById('nextProgram').textContent=n?(n.date?`${n.name} • ${fmtDate(n.date)}`:`${n.name} • ${n.km.toLocaleString('pt-BR')} km`):'Nenhuma';
+ if(!items.length)host.innerHTML='<div class="empty"><div style="font-size:38px">🛠️</div><b>Nenhuma manutenção cadastrada ainda.</b><p>Toque em “＋ Adicionar item” para começar.</p></div>';
 }
-function open(x=null){
- $('form').reset();$('editId').value=x?.id||'';$('formTitle').textContent=x?'Editar manutenção':'Adicionar manutenção';
- if(x)['name','date','lastKm','intervalKm','nextDate','notes'].forEach(k=>$(k).value=x[k]??'');
- preview();$('dlg').showModal()
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openForm(){document.getElementById('formOverlay').classList.add('show')}
+function closeForm(){document.getElementById('formOverlay').classList.remove('show');activeId=null}
+function clearForm(){document.getElementById('maintenanceForm').reset();document.getElementById('date').value=new Date().toISOString().slice(0,10)}
+function openAdd(){activeId=null;clearForm();document.getElementById('formTitle').textContent='Adicionar manutenção';openForm()}
+function newService(id){
+ activeId=id;const it=items.find(x=>x.id===id);clearForm();document.getElementById('name').value=it.name;
+ document.getElementById('formTitle').textContent='Registrar nova revisão';openForm()
 }
-function preview(){let v=Number($('lastKm').value||0)+Number($('intervalKm').value||0);$('preview').textContent=Number($('intervalKm').value)>0?'Próxima quilometragem prevista: '+fmt(v)+' km':'Informe o intervalo em km para calcular a próxima revisão.'}
-$('add').onclick=()=>open();$('cancel').onclick=()=>$('dlg').close();
-['lastKm','intervalKm'].forEach(k=>$(k).addEventListener('input',preview));
-$('saveKm').onclick=()=>{let v=$('currentKm').value;if(v!==''&&Number(v)>=0){data.currentKm=Number(v);save()}};
-$('form').onsubmit=e=>{e.preventDefault();let id=$('editId').value||String(Date.now()),x={id};['name','date','lastKm','intervalKm','nextDate','notes'].forEach(k=>x[k]=$(k).value);x.lastKm=Number(x.lastKm);x.intervalKm=Number(x.intervalKm||0);let i=data.items.findIndex(y=>y.id===id);if(i<0)data.items.push(x);else data.items[i]=x;save();$('dlg').close()};
-$('backup').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='backup_hb20_manutencao.json';a.click();URL.revokeObjectURL(u)};
-$('restore').onchange=async e=>{try{let v=JSON.parse(await e.target.files[0].text());if(!Array.isArray(v.items))throw 0;data=v;save();alert('Backup importado com sucesso.')}catch{alert('Arquivo de backup inválido.')}e.target.value=''};
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
-render();
-</script></body></html>
+document.getElementById('maintenanceForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const rec={date:document.getElementById('date').value,lastKm:Number(document.getElementById('lastKm').value),intervalKm:Number(document.getElementById('intervalKm').value)||0,intervalMonths:Number(document.getElementById('intervalMonths').value)||0,amount:Number(document.getElementById('amount').value)||0,notes:document.getElementById('notes').value.trim()};
+ const name=document.getElementById('name').value.trim();
+ if(activeId){const it=items.find(x=>x.id===activeId);it.name=name;it.history.push(rec)}
+ else items.push({id:makeId(),name,history:[rec]});
+ saveData();closeForm();render();
+});
+function renameItem(id){const it=items.find(x=>x.id===id);const n=prompt('Novo nome do item:',it.name);if(n&&n.trim()){it.name=n.trim();saveData();render()}}
+function deleteItem(id){const it=items.find(x=>x.id===id);if(confirm(`Excluir "${it.name}" e todo o histórico?`)){items=items.filter(x=>x.id!==id);saveData();render()}}
+function exportBackup(){
+ const blob=new Blob([JSON.stringify({app:'Meu HB20 – Manutenção',version:3,exportedAt:new Date().toISOString(),items},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-meu-hb20.json';a.click();URL.revokeObjectURL(a.href)
+}
+function importBackup(ev){
+ const file=ev.target.files[0];if(!file)return;const reader=new FileReader();
+ reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!Array.isArray(data.items))throw Error();if(confirm('Importar este backup? Os registros atuais serão substituídos.')){items=data.items;saveData();render();alert('Backup importado com sucesso.')}}catch(e){alert('Não foi possível importar. Verifique se o arquivo é um backup do Meu HB20.')}ev.target.value=''};
+ reader.readAsText(file)
+}
+loadData();render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js'));
+</script>
+</body></html>
